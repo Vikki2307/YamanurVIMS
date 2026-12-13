@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Edit Citizen</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin: 0 0 8px; }
+        .header p { margin: 0; color: #cbd5e1; }
+
+        .navigation { margin-bottom: 20px; }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .photo-preview {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            margin: 10px 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover { background: #1d4ed8; }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>✏️ Edit Citizen</h1>
+        <p>Update citizen information</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/">← Dashboard</a>
+        <a href="/citizens">View Citizens</a>
+    </div>
+
+    <div class="card">
+
+        <h2>Update Citizen Details</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Current Profile Photo</label>
+
+                {% if citizen[8] %}
+                    <img
+                        id="photoPreview"
+                        class="photo-preview"
+                        src="{{ url_for('static', filename='uploads/' ~ citizen[8]) }}"
+                        alt="Citizen Photo">
+                {% else %}
+                    <img
+                        id="photoPreview"
+                        class="photo-preview"
+                        src=""
+                        alt="Photo Preview"
+                        style="display:none;">
+                    <p>No profile photo uploaded.</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label>Upload New Photo (Optional)</label>
+
+                <input type="file"
+                       name="photo"
+                       id="photo"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                <small>JPG, JPEG, PNG or WEBP. Maximum 5 MB.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       value="{{ citizen[1] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" name="father_name"
+                       value="{{ citizen[2] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age"
+                       value="{{ citizen[3] }}" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="Male"
+                        {% if citizen[4] == 'Male' %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female"
+                        {% if citizen[4] == 'Female' %}selected{% endif %}>
+                        Female
+                    </option>
+
+                    <option value="Other"
+                        {% if citizen[4] == 'Other' %}selected{% endif %}>
+                        Other
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       value="{{ citizen[5] }}">
+            </div>
+
+            <div class="form-group">
+                <label>House Number</label>
+                <input type="text" name="house_number"
+                       value="{{ citizen[6] }}">
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address">{{ citizen[7] }}</textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Update Citizen
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("photo").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("photoPreview");
+
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Photo must be less than 5 MB.");
+            event.target.value = "";
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    });
+</script>
+
+</body>
+</html>

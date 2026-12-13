@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Edit Family Head</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>✏️ Edit Family Head</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/">← Dashboard</a>
+        <a href="/citizens">View Citizens</a>
+        <a href="/families">View Families</a>
+    </div>
+
+    <div class="card">
+
+        <h2>Update Family Head Details</h2>
+
+        <form method="POST">
+
+            <label>Family Name</label>
+            <input
+                type="text"
+                name="family_name"
+                value="{{ family[1] }}"
+                required
+            >
+
+            <label>Family Head Name</label>
+            <input
+                type="text"
+                name="family_head"
+                value="{{ family[2] }}"
+                required
+            >
+
+            <label>Head Age</label>
+            <input
+                type="number"
+                name="head_age"
+                value="{{ family[4] if family[4] is not none else '' }}"
+                min="0"
+                max="120"
+            >
+
+            <label>Head Gender</label>
+            <select name="head_gender">
+                <option value="">-- Select Gender --</option>
+
+                <option value="Male"
+                    {% if family[5] == 'Male' %}selected{% endif %}>
+                    Male
+                </option>
+
+                <option value="Female"
+                    {% if family[5] == 'Female' %}selected{% endif %}>
+                    Female
+                </option>
+
+                <option value="Other"
+                    {% if family[5] == 'Other' %}selected{% endif %}>
+                    Other
+                </option>
+            </select>
+
+            <label>Head Phone Number</label>
+            <input
+                type="tel"
+                name="head_phone"
+                value="{{ family[6] or '' }}"
+                maxlength="15"
+            >
+
+            <label>Family Address</label>
+            <input
+                type="text"
+                name="address"
+                value="{{ family[3] }}"
+                required
+            >
+
+            <button type="submit" class="submit-btn">
+                Update Family Head
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

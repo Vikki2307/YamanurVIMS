@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Citizens Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 15px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 0 7px 7px 0;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button, .export-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .search-btn {
+            background: #2563eb;
+        }
+
+        .excel-btn {
+            background: #15803d;
+        }
+
+        .pdf-btn {
+            background: #dc2626;
+        }
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #172554;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .head-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .member-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+            padding: 7px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .details-btn {
+            background: #475569;
+            color: white;
+            padding: 7px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 7px 11px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header, .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👥 Citizens Management</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/">← Dashboard</a>
+        <a href="/families">View Families</a>
+        <a href="/add_family">+ Add Family</a>
+        <a href="/add_family_member">+ Add Family Member</a>
+    </div>
+
+    <div class="search-box">
+
+        <form method="GET" action="/citizens">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, phone or family..."
+                value="{{ search }}"
+            >
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+            <a href="/citizens" class="export-btn" style="background:#64748b;">
+                Clear
+            </a>
+
+        </form>
+
+        <div style="margin-top:15px;">
+            <a href="/export_citizens" class="export-btn excel-btn">
+                Export to Excel
+            </a>
+
+            <a href="/export_citizens_pdf" class="export-btn pdf-btn">
+                Export to PDF
+            </a>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>All Family Citizens</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Sl. No.</th>
+                    <th>Citizen Name</th>
+                    <th>Relationship</th>
+                    <th>Family Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for citizen in citizens %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        <strong>{{ citizen[1] }}</strong>
+                    </td>
+
+                    <td>
+                        {% if citizen[9] == 'head' %}
+                            <span class="head-badge">Family Head</span>
+                        {% else %}
+                            <span class="member-badge">
+                                {{ citizen[2] or 'Member' }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ citizen[6] }}</td>
+
+                    <td>{{ citizen[3] if citizen[3] is not none else '-' }}</td>
+
+                    <td>{{ citizen[4] or '-' }}</td>
+
+                    <td>{{ citizen[5] or '-' }}</td>
+
+                    <td>{{ citizen[7] }}</td>
+
+                    <td>
+                        {% if citizen[9] == 'head' %}
+
+                            <a
+                                href="/edit_family_head/{{ citizen[10] }}"
+                                class="edit-btn">
+                                Edit
+                            </a>
+
+                            <br>
+
+                            <a
+                                href="/family_details/{{ citizen[10] }}"
+                                class="details-btn">
+                                Family Details
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="/edit_family_member/{{ citizen[11] }}"
+                                class="edit-btn">
+                                Edit
+                            </a>
+
+                            <form
+                                action="/delete_family_member/{{ citizen[11] }}"
+                                method="POST"
+                                style="display:inline;"
+                                onsubmit="return confirm('Delete this family member?');">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9" class="empty">
+                        No family citizens found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

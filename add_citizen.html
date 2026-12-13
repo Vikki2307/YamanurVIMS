@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Add Citizen</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin: 0 0 8px; }
+        .header p { margin: 0; color: #cbd5e1; }
+
+        .navigation { margin-bottom: 20px; }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .photo-preview {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover { background: #1d4ed8; }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>➕ Add New Citizen</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/">← Dashboard</a>
+        <a href="/citizens">View Citizens</a>
+    </div>
+
+    <div class="card">
+
+        <h2>Citizen Information</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Profile Photo</label>
+                <input type="file"
+                       name="photo"
+                       id="photo"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                <img id="photoPreview"
+                     class="photo-preview"
+                     alt="Citizen photo preview">
+
+                <small>Optional. JPG, JPEG, PNG or WEBP. Maximum 5 MB.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter citizen name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" name="father_name"
+                       placeholder="Enter father's name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age"
+                       placeholder="Enter age" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+                <label>House Number</label>
+                <input type="text" name="house_number"
+                       placeholder="Enter house number">
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address"
+                          placeholder="Enter full address"></textarea>
+            </div>
+
+            <!-- Add Family Dropdown below -->
+<div class="form-group">
+    <label for="family_id">Select Family Name</label>
+
+    <select name="family_id" id="family_id" required>
+        <option value="">-- Select Family --</option>
+
+        {% for family in families %}
+            <option value="{{ family[0] }}">
+                {{ family[1] }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+            <button type="submit" class="submit-btn">
+                Save Citizen
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("photo").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("photoPreview");
+
+        if (!file) {
+            preview.style.display = "none";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Photo must be less than 5 MB.");
+            event.target.value = "";
+            preview.style.display = "none";
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    });
+</script>
+
+</body>
+</html>

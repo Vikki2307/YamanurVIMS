@@ -1,0 +1,6 @@
+
+Flask
+openpyxl
+reportlab
+gunicorn
+psycopg[binary]

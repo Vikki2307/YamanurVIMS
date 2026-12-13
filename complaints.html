@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Complaints Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .navigation .add-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .complaint {
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #dc2626;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .complaint p {
+            margin: 0;
+            line-height: 1.6;
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📝 Complaints Management</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/">← Dashboard</a>
+        <a href="/add_complaint" class="add-btn">
+            + Add New Complaint
+        </a>
+    </div>
+
+    <div class="card">
+
+        <h2>Registered Complaints</h2>
+
+        {% for complaint in complaints %}
+
+        <div class="complaint">
+
+            <p>{{ complaint[1] }}</p>
+
+            <form
+                action="/delete_complaint/{{ complaint[0] }}"
+                method="POST"
+                onsubmit="return confirm('Delete this complaint?');"
+            >
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No Complaints Found</h3>
+            <p>New village complaints will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

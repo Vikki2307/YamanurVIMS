@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Families Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .navigation .add-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .navigation .member-btn {
+            background: #059669;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .family-id {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .member-count {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 8px 13px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            display: inline-block;
+            padding: 8px 13px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👨‍👩‍👧‍👦 Families Management</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+
+        <a href="/">← Dashboard</a>
+
+        <a href="/add_family" class="add-btn">
+            + Add New Family
+        </a>
+
+        <a href="/add_family_member" class="member-btn">
+            + Add Family Member
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Registered Families</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Family ID</th>
+                    <th>Family Name</th>
+                    <th>Family Head</th>
+                    <th>Address</th>
+                    <th>Members Count</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for family in families %}
+
+                <tr>
+
+                    <td class="family-id">
+                        {{ family[0] }}
+                    </td>
+
+                    <td>
+                        <strong>{{ family[1] }}</strong>
+                    </td>
+
+                    <td>
+                        {{ family[2] or "Not added" }}
+                    </td>
+
+                    <td>
+                        {{ family[3] or "Not added" }}
+                    </td>
+
+                    <td>
+                        <span class="member-count">
+                            {{ family[4] }} Members
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <a href="/family_details/{{ family[0] }}"
+                           class="view-btn">
+                            View Details
+                        </a>
+
+                        <form method="POST"
+                              action="/delete_family/{{ family[0] }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('WARNING! This will permanently delete this family and all its members. Are you sure?');">
+
+                            <button type="submit" class="delete-btn">
+                                Delete Family
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No families registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Add Family Member</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👨‍👩‍👧 Add Family Member</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="/families">← Back to Families</a>
+    </div>
+
+    <div class="card">
+
+        <h2>Member Information</h2>
+
+        <form method="POST">
+
+            <label>Select Family</label>
+            <select name="family_id" required>
+                <option value="">-- Select Family --</option>
+
+                {% for family in families %}
+                <option value="{{ family[0] }}">
+                    {{ family[1] }} - {{ family[2] or "No Head Name" }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Member Name</label>
+            <input
+                type="text"
+                name="member_name"
+                placeholder="Enter member name"
+                required
+            >
+
+            <label>Relationship</label>
+            <select name="relationship" required>
+                <option value="">-- Select Relationship --</option>
+                <option value="Head">Head</option>
+                <option value="Wife">Wife</option>
+                <option value="Husband">Husband</option>
+                <option value="Son">Son</option>
+                <option value="Daughter">Daughter</option>
+                <option value="Father">Father</option>
+                <option value="Mother">Mother</option>
+                <option value="Brother">Brother</option>
+                <option value="Sister">Sister</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Age</label>
+            <input
+                type="number"
+                name="age"
+                min="0"
+                max="120"
+                placeholder="Enter age"
+            >
+
+            <label>Gender</label>
+            <select name="gender">
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                placeholder="Enter 10-digit phone number"
+            >
+
+            <button type="submit" class="submit-btn">
+                Save Family Member
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Family Details</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin: 0 0 8px; }
+        .header p { margin: 0; color: #cbd5e1; }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 16px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #64748b;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .detail-box span {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover td { background: #f8fafc; }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit-btn { background: #2563eb; }
+        .delete-btn { background: #dc2626; }
+
+        .delete-form { display: inline; }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 15px; }
+            .details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👨‍👩‍👧‍👦 Family Details</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <a href="/families" class="back-btn">← Back to Families</a>
+
+    <div class="card">
+        <h2>Family Information</h2>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <strong>Family ID</strong>
+                <span>{{ family[0] }}</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>Family Name</strong>
+                <span>{{ family[1] }}</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>Family Head</strong>
+                <span>{{ family[2] or "Not added" }}</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>Address</strong>
+                <span>{{ family[3] or "Not added" }}</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>Family Members</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Member Name</th>
+                    <th>Relationship</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for member in members %}
+
+                <tr>
+                    <td>{{ member[0] }}</td>
+                    <td><strong>{{ member[1] }}</strong></td>
+                    <td>{{ member[2] }}</td>
+                    <td>{{ member[3] or "Not added" }}</td>
+                    <td>{{ member[4] or "Not added" }}</td>
+                    <td>{{ member[5] or "Not added" }}</td>
+
+                    <td>
+                        <a href="/edit_family_member/{{ member[0] }}"
+                           class="action-btn edit-btn">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="/delete_family_member/{{ member[0] }}"
+                              class="delete-form"
+                              onsubmit="return confirm('Are you sure you want to delete this family member?');">
+
+                            <button type="submit"
+                                    class="action-btn delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No family members added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

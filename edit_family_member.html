@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMS - Edit Family Member</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button, .back-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            flex: 1;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>✏️ Edit Family Member</h1>
+        <p>Yamanur Village Information Management System</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Update Member Information</h2>
+
+        <form method="POST">
+
+            <label>Member Name</label>
+            <input
+                type="text"
+                name="member_name"
+                value="{{ member[1] }}"
+                required
+            >
+
+            <label>Relationship</label>
+            <select name="relationship" required>
+                {% for relation in ["Head", "Wife", "Husband", "Son", "Daughter", "Father", "Mother", "Brother", "Sister", "Other"] %}
+                    <option value="{{ relation }}"
+                        {% if member[2] == relation %}selected{% endif %}>
+                        {{ relation }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Age</label>
+            <input
+                type="number"
+                name="age"
+                min="0"
+                max="120"
+                value="{{ member[3] or '' }}"
+            >
+
+            <label>Gender</label>
+            <select name="gender">
+                <option value="">Select Gender</option>
+                <option value="Male" {% if member[4] == "Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if member[4] == "Female" %}selected{% endif %}>Female</option>
+                <option value="Other" {% if member[4] == "Other" %}selected{% endif %}>Other</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                maxlength="10"
+                value="{{ member[5] or '' }}"
+            >
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="/family_details/{{ member[6] }}" class="back-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
